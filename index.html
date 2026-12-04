@@ -281,6 +281,10 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.5vw,74px);mar
 #toast-root{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:60;pointer-events:none;width:max-content;max-width:92vw;}
 .toast{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);}
 .toast.show{opacity:1;transform:translateY(0);}
+.autonote{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mut);font-size:14px;margin:2px 0 4px;}
+.autobar{display:block;width:220px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;}
+.autobar i{display:block;height:100%;width:100%;background:var(--acc);animation-name:autobar;animation-timing-function:linear;animation-fill-mode:forwards;}
+@keyframes autobar{from{width:100%}to{width:0%}}
 </style>
 </head>
 <body>
@@ -400,6 +404,16 @@ function resetWins(){
   closeModal();
   refresh();
   toast('Abend-Score zurückgesetzt');
+}
+/* Auto-Weiter: nach Ablauf geht es ohne Tippen weiter (Balken zeigt die Restzeit) */
+function armAuto(obj, sec, fn){
+  clearTimeout(obj.autoT);
+  obj.autoT = setTimeout(function(){
+    if(S.gameId && Games[S.gameId] === obj) fn.call(obj);
+  }, sec * 1000);
+}
+function autoHtml(sec, label){
+  return '<div class="autonote"><span>' + label + '</span><span class="autobar"><i style="animation-duration:' + sec + 's"></i></span></div>';
 }
 function setName(i, v){
   var n = (v || '').trim().slice(0, 16);
@@ -569,7 +583,9 @@ var WDE = {
     this.begin();
   },
   restart: function(){ this.start(); },
+  stop: function(){ clearTimeout(this.autoT); },
   begin: function(){
+    clearTimeout(this.autoT);
     this.answers = [null, null];
     this.phase = 'answer';
     this.paint();
@@ -588,6 +604,7 @@ var WDE = {
     }
     this.paint();
     this.sync();
+    if(this.phase === 'reveal') armAuto(this, 4, this.next);
   },
   next: function(){
     this.qi++;
@@ -600,6 +617,7 @@ var WDE = {
     if(p[0] !== p[1]) addWin(p[0] > p[1] ? 0 : 1);
     this.paint();
     this.sync();
+    armAuto(this, 12, this.restart);
   },
   paint: function(){
     var html = '<div class="wde">';
@@ -635,7 +653,8 @@ var WDE = {
               '<div class="wde-pickrow">' + esc(S.names[0]) + ' wählt <b>' + esc(S.names[a[0]]) + '</b></div>' +
               '<div class="wde-pickrow">' + esc(S.names[1]) + ' wählt <b>' + esc(S.names[a[1]]) + '</b></div>' +
               '<div class="wde-match">' + (same ? 'Gleiche Wahl – ihr kennt euch.' : 'Zwei Meinungen – da gibt es was zu besprechen.') + '</div>' +
-              '<button class="btn" onclick="WDE.next()">Weiter</button></div>';
+              autoHtml(4, 'Nächste Frage in 4 s') +
+              '<div class="row"><button class="btn ghost small" onclick="WDE.next()">Sofort weiter</button></div></div>';
     }
     else {
       var c = this.pickedCount;
@@ -646,6 +665,7 @@ var WDE = {
               '<div class="wde-stat"><b>' + esc(S.names[1]) + '</b> wurde ' + c[1] + 'x gewählt</div>' +
               '<div class="wde-stat mut">Gleiche Antworten: ' + this.matches + ' von ' + this.MAX + '</div>' +
               '<div class="wde-winner">' + (w === null ? 'Unentschieden – ihr kennt euch zu gut.' : esc(S.names[w]) + ' ist das „eher“-Tier des Abends.') + '</div>' +
+              autoHtml(12, 'Neue Runde in 12 s') +
               '<div class="row"><button class="btn" onclick="WDE.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div>' +
               '</div>';
     }
@@ -682,7 +702,9 @@ var MM = {
   drawCount: 0, skip: false, phase: 'play', drawn: false, revealed: false,
   over: false, winner: null,
   start: function(){ this.restart(); },
+  stop: function(){ clearTimeout(this.autoT); },
   restart: function(){
+    clearTimeout(this.autoT);
     var deck = [];
     for(var s = 0; s < 4; s++) for(var r = 0; r < 8; r++) deck.push({s: s, r: r});
     shuffle(deck);
@@ -785,6 +807,7 @@ var MM = {
     Snd.sfx('win');
     this.paint();
     this.sync();
+    armAuto(this, 8, this.restart);
   },
   paint: function(){
     var i = this.turn, t = this.top();
@@ -810,6 +833,7 @@ var MM = {
       html += '<div class="privacy"><div class="privacy-card">' +
               '<div class="privacy-title">' + esc(S.names[this.winner]) + ' gewinnt!</div>' +
               '<div class="mut">Letzte Karte gelegt – Mau-Mau.</div>' +
+              autoHtml(8, 'Neue Runde in 8 s') +
               '<div class="row"><button class="btn" onclick="MM.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div>' +
               '</div></div>';
     } else if(!isCtrl(i) && !this.revealed && this.phase !== 'wish'){
@@ -1592,7 +1616,9 @@ var TTT = {
   title: 'Tic-Tac-Toe',
   board: [], turn: 0, starter: 1, winner: null, line: null,
   start: function(){ this.restart(); },
+  stop: function(){ clearTimeout(this.autoT); },
   restart: function(){
+    clearTimeout(this.autoT);
     this.starter ^= 1;
     this.board = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     this.turn = this.starter; this.winner = null; this.line = null;
@@ -1608,6 +1634,7 @@ var TTT = {
     else if(this.board.indexOf(0) === -1) this.winner = -1;
     else this.turn ^= 1;
     this.paint(); this.sync();
+    if(this.winner !== null) armAuto(this, 8, this.restart);
   },
   checkWin: function(){
     for(var k = 0; k < TTT_LINES.length; k++){
@@ -1630,6 +1657,7 @@ var TTT = {
     html += '</div>';
     if(over){
       html += '<div class="ttt-wait">' + (this.winner === -1 ? 'Unentschieden – die Reihen sind voll.' : esc(S.names[this.winner]) + ' hat drei in einer Reihe.') + '</div>';
+      html += autoHtml(8, 'Neue Partie in 8 s');
       html += '<div class="row"><button class="btn" onclick="TTT.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div>';
     }
     else if(isCtrl(i)){
@@ -1707,8 +1735,9 @@ var Quiz = {
     this.begin();
   },
   restart: function(){ this.start(); },
-  stop: function(){ this.phase = 'idle'; },
+  stop: function(){ this.phase = 'idle'; clearTimeout(this.autoT); },
   begin: function(){
+    clearTimeout(this.autoT);
     this.answers = [null, null]; this.phase = 'answer'; this.tabShow = null;
     this.paint(); this.sync();
   },
@@ -1742,6 +1771,7 @@ var Quiz = {
     }
     this.phase = 'reveal';
     this.paint(); this.sync();
+    armAuto(this, 5, this.next);
   },
   next: function(){
     this.qi++;
@@ -1754,6 +1784,7 @@ var Quiz = {
     this.winner = s[0] === s[1] ? null : (s[0] > s[1] ? 0 : 1);
     if(this.winner !== null) addWin(this.winner);
     this.paint(); this.sync();
+    armAuto(this, 12, this.restart);
   },
   optsHtml: function(mode, who){
     var q = this.q(), a = this.answers, html = '';
@@ -1815,13 +1846,15 @@ var Quiz = {
       }
       html += this.optsHtml('reveal') +
               '<div class="qz-res">' + res + '</div>' +
-              '<div class="row"><button class="btn" onclick="Quiz.next()">Weiter</button></div>';
+              autoHtml(5, 'Nächste Frage in 5 s') +
+              '<div class="row"><button class="btn ghost small" onclick="Quiz.next()">Sofort weiter</button></div>';
     }
     else {
       var s = this.scores, wv = this.winner;
       html += '<div class="qz-end"><div class="qz-tag">Auswertung</div>' +
               '<div class="qz-score"><span class="p1c">' + esc(S.names[0]) + ' ' + s[0] + '</span><span class="mut">:</span><span class="p2c">' + esc(S.names[1]) + ' ' + s[1] + '</span></div>' +
               '<div class="qz-res">' + (wv === null ? 'Unentschieden – ihr wisst gleich viel voneinander.' : esc(S.names[wv]) + ' gewinnt den Abend-Punkt.') + '</div>' +
+              autoHtml(12, 'Neue Runde in 12 s') +
               '<div class="row"><button class="btn" onclick="Quiz.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div></div>';
     }
     html += '</div>';
