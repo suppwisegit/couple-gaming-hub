@@ -42,7 +42,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-o
 
 /* ---------- Start ---------- */
 .home{flex-direction:row;align-items:center;justify-content:center;gap:48px;position:relative;}
-.home-top{position:absolute;top:14px;right:18px;}
+.home-top{position:absolute;top:14px;right:18px;display:flex;gap:8px;}
+.soundbtns{display:flex;gap:8px;}
+.iconbtn.off{opacity:.45;}
 .home-left{display:flex;flex-direction:column;gap:22px;max-width:520px;}
 .brand{font-size:12px;letter-spacing:.38em;color:var(--acc);font-weight:800;text-transform:uppercase;}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.5vw,74px);margin:0;line-height:1;letter-spacing:-.01em;}
@@ -202,6 +204,73 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.5vw,74px);mar
 .csteer svg{width:40px;height:40px;}
 .csteer:active{background:var(--panel2);}
 
+/* ---------- Reaktions-Duell ---------- */
+.rk{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;}
+.rk-top{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.rk-arena{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;}
+.rk-zone{border-radius:24px;border:2px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;cursor:pointer;color:var(--text);font-family:inherit;min-height:0;transition:background .08s;}
+.rk-zone.p1{border-color:rgba(255,107,74,.55);color:var(--p1t);}
+.rk-zone.p2{border-color:rgba(74,210,192,.55);color:var(--p2t);}
+.rk-zone.go{background:var(--acc2);border-color:var(--acc2);color:#2a1c06;}
+.rk-zone.ctrl{cursor:default;border-style:dashed;background:transparent;}
+.rk-zone.go.ctrl{background:var(--panel);border-color:var(--acc2);color:var(--text);}
+.rk-zone.go.ctrl .rk-sub{color:var(--mut);}
+.rk-zone.lost{opacity:.5;}
+.rk-zone.win{box-shadow:0 0 0 3px var(--acc2);}
+.rk-name{font-size:clamp(16px,2vw,24px);font-weight:800;}
+.rk-big{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.5vw,76px);line-height:1;}
+.rk-zone .rk-sub{font-size:15px;font-weight:600;color:var(--mut);}
+.rk-zone.go .rk-sub{color:#5a3f08;}
+.rk-res{font-family:var(--serif);font-size:clamp(18px,2.4vw,26px);text-align:center;min-height:1.3em;}
+.rk-endrow{display:flex;gap:12px;justify-content:center;}
+.ctrl-reak .ctrl-top{margin-top:4px;}
+.ctrl-rea{margin-top:10vh;min-height:36vh;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;}
+.ctrl-rea.go{background:var(--acc2);border-color:var(--acc2);color:#2a1c06;}
+.ctrl-rea.sent{opacity:.55;}
+
+/* ---------- Tic-Tac-Toe ---------- */
+.ttt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;}
+.ttt-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(58vh,480px);}
+.ttt-cell{aspect-ratio:1;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:16%;color:var(--text);font-family:inherit;}
+.ttt-cell:active{background:var(--panel2);}
+.ttt-cell.dis{pointer-events:none;}
+.ttt-cell.win-cell{background:var(--panel2);border-color:var(--acc2);}
+.ttt-mark,.ttt-mark-big{display:inline-flex;}
+.ttt-mark{width:18px;height:18px;vertical-align:middle;}
+.ttt-mark-big{width:100%;height:100%;}
+.ttt-mark svg,.ttt-mark-big svg{width:100%;height:100%;display:block;}
+.ttt-turn{font-size:18px;font-weight:700;display:flex;gap:8px;align-items:center;min-height:24px;}
+.ttt-wait{color:var(--mut);font-size:15px;text-align:center;}
+.ctrl-ttt .ttt-board{width:min(84vw,340px);}
+.ctrl-ttt .ttt-cell{padding:18%;border-radius:14px;}
+.ctrl-ttt .ctrl-card{margin-top:0;}
+
+/* ---------- Paar-Quiz ---------- */
+.qz{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;}
+.qz-head{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.qz-tag{text-align:center;color:var(--mut);font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
+.qz-q{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,34px);line-height:1.3;text-align:center;max-width:900px;margin:0 auto;text-wrap:pretty;}
+.qz-rule{text-align:center;font-size:14px;margin:-4px auto 0;}
+.qz-who{font-size:17px;font-weight:800;text-align:center;}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:840px;width:100%;margin:0 auto;}
+.qz-opt{text-align:left;padding:16px 20px;font-size:18px;font-weight:700;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:pointer;font-family:inherit;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;}
+.qz-opt.p1{border-color:rgba(255,107,74,.6);}
+.qz-opt.p2{border-color:rgba(74,210,192,.6);}
+.qz-opt.ok{border-color:var(--acc2);box-shadow:0 0 0 1px var(--acc2);}
+.qz-opt.bad{opacity:.55;}
+.qz-letter{color:var(--mut);font-size:13px;letter-spacing:.12em;font-weight:800;min-width:16px;}
+.qz-who-chip{font-size:13px;font-weight:800;padding:2px 10px;border:1px solid currentColor;border-radius:999px;margin-left:auto;}
+.qz-wait{color:var(--mut);text-align:center;font-size:16px;}
+.qz-res{font-family:var(--serif);font-size:clamp(18px,2.4vw,26px);text-align:center;}
+.qz-score{display:flex;gap:14px;justify-content:center;font-size:20px;font-weight:800;}
+.qz-end{display:flex;flex-direction:column;gap:14px;align-items:center;}
+.qz .privacy{flex:initial;padding-top:8px;}
+.qz-cbtn{text-align:left;display:flex;gap:10px;align-items:baseline;padding:16px;}
+.qz-cbtn.ok{border-color:var(--acc2);box-shadow:0 0 0 1px var(--acc2);}
+.qz-cbtn.bad{opacity:.5;}
+.ctrl-qz-opts{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+.ctrl-quiz .qz-score{margin-top:14px;}
+
 /* ---------- Modal & Toast ---------- */
 .modal-bg{position:fixed;inset:0;background:rgba(12,8,11,.65);display:flex;align-items:center;justify-content:center;z-index:50;}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px 30px;max-width:580px;width:92%;max-height:84vh;overflow:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.9);}
@@ -292,7 +361,14 @@ var ICON = {
   trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c2 .7 3 2.4 3 4.9"/></svg>',
   cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="6" width="9.5" height="13" rx="2"/><path d="M13 4.5l6.5 1.7-3.3 12.4-1.7-.5"/></svg>',
-  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>'
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12l1-7.5z"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.7 2.7 0 1 1 4.1 2.3c-.9.6-1.4 1.1-1.4 2.1"/><path d="M12 16.8v.2"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  musicOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>',
+  sfx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>',
+  sfxOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'
 };
 var CHEV = {
   l: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>',
@@ -501,6 +577,7 @@ var WDE = {
   },
   pick: function(slot, v){
     if(this.phase !== 'answer' || this.answers[slot] !== null) return;
+    Snd.sfx('tap');
     this.answers[slot] = v;
     if(this.answers[0] !== null && this.answers[1] !== null){
       this.phase = 'reveal';
@@ -658,6 +735,7 @@ var MM = {
     if(this.over || this.turn !== i || this.phase !== 'play') return;
     var c = this.hands[i][idx];
     if(!c || !this.canPlay(c)) return;
+    Snd.sfx('card');
     this.hands[i].splice(idx, 1);
     this.discard.push(c);
     this.suit = c.s;
@@ -687,6 +765,7 @@ var MM = {
     if(!this.deck.length && this.discard.length <= 1) return;
     this.drawCard(i);
     this.drawn = true;
+    Snd.sfx('draw');
     this.paint();
     this.sync();
   },
@@ -703,6 +782,7 @@ var MM = {
     this.over = true;
     this.winner = i;
     addWin(i);
+    Snd.sfx('win');
     this.paint();
     this.sync();
   },
@@ -857,8 +937,10 @@ var Kart = {
     var dt = Math.min(0.05, (ts - this.last) / 1000);
     this.last = ts;
     this.t += dt;
+    var cb = Math.ceil(-this.t);
+    if(cb !== this.lastBeep){ this.lastBeep = cb; if(this.t < 0 && cb <= 3 && cb > 0) Snd.sfx('beep'); }
     if(this.t >= 0 && !this.result){
-      if(!this.goSent){ this.goSent = true; broadcast({t: 'kart', phase: 'race', names: S.names}); }
+      if(!this.goSent){ this.goSent = true; Snd.sfx('go'); broadcast({t: 'kart', phase: 'race', names: S.names}); }
       var carY = this.H * 0.8;
       for(var i = 0; i < 2; i++){
         var p = this.p[i];
@@ -873,7 +955,7 @@ var Kart = {
         if(p.slow <= 0){
           for(var j = 0; j < this.obs[i].length; j++){
             var o = this.obs[i][j];
-            if(Math.abs(p.x - o.x) < 0.3 && o.y > carY - 50 && o.y < carY + 50){ p.slow = 1.0; break; }
+            if(Math.abs(p.x - o.x) < 0.3 && o.y > carY - 50 && o.y < carY + 50){ p.slow = 1.0; Snd.sfx('hit'); break; }
           }
         }
       }
@@ -969,6 +1051,7 @@ var Kart = {
     var d0 = Math.round(this.p[0].dist / 10), d1 = Math.round(this.p[1].dist / 10);
     var w = d0 === d1 ? null : (d0 > d1 ? 0 : 1);
     if(w !== null) addWin(w);
+    Snd.sfx('win');
     this.result = {d: [d0, d1], winner: w};
     var ov = $('#kart-over');
     if(ov){
@@ -997,7 +1080,399 @@ var Kart = {
   onCtrlGone: function(){ this.render(); }
 };
 
-var Games = {wde: WDE, mm: MM, kart: Kart};
+/* ============================================================
+   Spiel 4: Reaktions-Duell
+   ============================================================ */
+var Rea = {
+  title: 'Reaktions-Duell',
+  MAX: 5, CAP: 10,
+  round: 0, phase: 'idle', scores: [0, 0], last: null, winner: null,
+  timer: 0, gtimer: 0, rtimer: 0, goAt: 0,
+  start: function(){
+    this.stop();
+    this.round = 0; this.scores = [0, 0]; this.winner = null;
+    this.newRound();
+  },
+  restart: function(){ this.start(); },
+  stop: function(){
+    clearTimeout(this.timer); clearTimeout(this.gtimer); clearTimeout(this.rtimer);
+    this.phase = 'idle';
+  },
+  newRound: function(){
+    var self = this;
+    this.phase = 'wait'; this.last = null;
+    this.paint(); this.sync();
+    this.timer = setTimeout(function(){ self.signal(); }, 1500 + Math.random() * 2500);
+  },
+  signal: function(){
+    if(this.phase !== 'wait') return;
+    clearTimeout(this.timer);
+    var self = this;
+    this.phase = 'go'; this.goAt = performance.now();
+    Snd.sfx('signal');
+    this.paint(); this.sync();
+    this.gtimer = setTimeout(function(){ self.settle(null, 'timeout'); }, 3000);
+  },
+  tap: function(i){
+    if(this.phase === 'wait'){ Snd.sfx('fail'); this.settle(i ^ 1, 'early', i); return; }
+    if(this.phase !== 'go') return;
+    Snd.sfx('tap');
+    this.settle(i, 'fast', null, Math.round(performance.now() - this.goAt));
+  },
+  settle: function(w, reason, loser, ms){
+    if(this.phase !== 'wait' && this.phase !== 'go') return;
+    clearTimeout(this.gtimer);
+    var self = this;
+    this.phase = 'result';
+    if(w !== null) this.scores[w]++;
+    this.last = {winner: w, reason: reason, loser: loser === undefined ? null : loser, ms: ms || 0};
+    this.paint(); this.sync();
+    this.rtimer = setTimeout(function(){ self.next(); }, 2000);
+  },
+  next: function(){
+    this.round++;
+    if(this.round >= this.MAX && (this.scores[0] !== this.scores[1] || this.round >= this.CAP)){ this.end(); return; }
+    this.newRound();
+  },
+  end: function(){
+    this.phase = 'end';
+    var s = this.scores;
+    this.winner = s[0] === s[1] ? null : (s[0] > s[1] ? 0 : 1);
+    if(this.winner !== null) addWin(this.winner);
+    this.paint(); this.sync();
+  },
+  zoneHtml: function(i){
+    var cls = 'rk-zone p' + (i + 1), big = '', sub = '';
+    if(this.phase === 'wait'){ big = 'Warten …'; sub = 'Erst beim Signal tippen'; }
+    else if(this.phase === 'go'){ cls += ' go'; big = 'Jetzt!'; sub = 'Tippen!'; }
+    else if(this.phase === 'result' && this.last){
+      var L = this.last;
+      if(L.winner === i){ cls += ' win'; big = 'Runde gewonnen'; sub = L.ms ? L.ms + ' ms' : ''; }
+      else if(L.reason === 'early' && L.loser === i){ cls += ' lost'; big = 'Fehlstart'; sub = 'Zu früh getippt'; }
+      else if(L.reason === 'timeout'){ big = 'Zu spät'; sub = 'Kein Tipp'; }
+      else { cls += ' lost'; big = 'Zu langsam'; }
+    }
+    else if(this.phase === 'end'){
+      if(this.winner === i){ cls += ' win'; big = 'Sieger'; }
+      else big = this.scores[i] + (this.scores[i] === 1 ? ' Runde' : ' Runden');
+    }
+    else { big = 'Bereit?'; }
+    var inner = '<div class="rk-name">' + esc(S.names[i]) + '</div><div class="rk-big">' + big + '</div>' +
+                (sub ? '<div class="rk-sub">' + sub + '</div>' : '');
+    if(isCtrl(i)) return '<div class="' + cls + ' ctrl">' + inner + '<div class="rk-sub">spielt am Handy</div></div>';
+    return '<button class="' + cls + '" onclick="Rea.tap(' + i + ')">' + inner + '</button>';
+  },
+  paint: function(){
+    var html = '<div class="rk"><div class="rk-top">';
+    for(var i = 0; i < 2; i++){
+      html += '<div class="chip' + (this.phase === 'result' && this.last && this.last.winner === i ? ' done' : '') + '">' +
+              '<b class="' + (i ? 'p2c' : 'p1c') + '">' + esc(S.names[i]) + '</b> · ' + this.scores[i] + '</div>';
+    }
+    html += '<div class="chip">' + (this.phase === 'end' ? 'Ergebnis' : (this.round < this.MAX ? 'Runde ' + (this.round + 1) + ' von ' + this.MAX : 'Verlängerung')) + '</div></div>';
+    html += '<div class="rk-arena">' + this.zoneHtml(0) + this.zoneHtml(1) + '</div>';
+    var res = '';
+    if(this.phase === 'result' && this.last){
+      var L = this.last;
+      if(L.reason === 'early') res = 'Fehlstart von ' + esc(S.names[L.loser]) + ' – Runde an ' + esc(S.names[L.winner]) + '.';
+      else if(L.reason === 'timeout') res = 'Niemand hat getippt – keine Punkte.';
+      else res = 'Runde an ' + esc(S.names[L.winner]) + ' nach ' + L.ms + ' ms.';
+    }
+    else if(this.phase === 'wait' || this.phase === 'idle') res = 'Wartet auf das Signal …';
+    else if(this.phase === 'go') res = 'Jetzt!';
+    else if(this.phase === 'end'){
+      res = this.winner === null ? 'Unentschieden – kein Abend-Punkt.' : esc(S.names[this.winner]) + ' gewinnt das Duell.';
+    }
+    html += '<div class="rk-res">' + res + '</div>';
+    if(this.phase === 'end'){
+      html += '<div class="rk-endrow"><button class="btn" onclick="Rea.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div>';
+    }
+    html += '</div>';
+    $('#game-body').innerHTML = html;
+  },
+  repaint: function(){ this.paint(); },
+  sync: function(){
+    for(var i = 0; i < 2; i++){
+      var c = Net.conns[i];
+      if(!c || !c.open) continue;
+      c.send({t: 'reak', phase: this.phase, round: this.round, max: this.MAX, scores: this.scores, last: this.last, winner: this.winner, names: S.names});
+    }
+  },
+  syncSlot: function(){ this.sync(); },
+  onCtrl: function(slot, d){ if(d.k === 'tap') this.tap(slot); },
+  onCtrlGone: function(){ this.paint(); this.sync(); }
+};
+
+/* ============================================================
+   Spiel 5: Tic-Tac-Toe
+   ============================================================ */
+var TTT_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+var MARK = {
+  1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="7.5"/></svg>'
+};
+function markSvg(v, cls){ return '<span class="' + (cls || 'ttt-mark') + ' p' + v + 'c">' + MARK[v] + '</span>'; }
+var TTT = {
+  title: 'Tic-Tac-Toe',
+  board: [], turn: 0, starter: 1, winner: null, line: null,
+  start: function(){ this.restart(); },
+  restart: function(){
+    this.starter ^= 1;
+    this.board = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    this.turn = this.starter; this.winner = null; this.line = null;
+    this.paint(); this.sync();
+  },
+  put: function(i, idx){
+    idx = idx | 0;
+    if(this.winner !== null || this.turn !== i || idx < 0 || idx > 8 || this.board[idx]) return;
+    this.board[idx] = i + 1;
+    Snd.sfx('tap');
+    var w = this.checkWin();
+    if(w !== null){ this.winner = w; addWin(w); Snd.sfx('win'); }
+    else if(this.board.indexOf(0) === -1) this.winner = -1;
+    else this.turn ^= 1;
+    this.paint(); this.sync();
+  },
+  checkWin: function(){
+    for(var k = 0; k < TTT_LINES.length; k++){
+      var L = TTT_LINES[k], a = this.board[L[0]];
+      if(a && a === this.board[L[1]] && a === this.board[L[2]]){ this.line = L; return a - 1; }
+    }
+    return null;
+  },
+  paint: function(){
+    var i = this.turn, over = this.winner !== null;
+    var html = '<div class="ttt">';
+    html += '<div class="ttt-turn">' + (over ? '&nbsp;' : markSvg(i + 1) + esc(S.names[i]) + ' ist dran' + (isCtrl(i) ? ' – am Handy' : '')) + '</div>';
+    html += '<div class="ttt-board">';
+    for(var k = 0; k < 9; k++){
+      var v = this.board[k];
+      var cls = 'ttt-cell' + ((over || v || isCtrl(i)) ? ' dis' : '') + (this.line && this.line.indexOf(k) >= 0 ? ' win-cell' : '');
+      html += '<button class="' + cls + '" onclick="TTT.put(' + i + ',' + k + ')" aria-label="Feld ' + (k + 1) + '">' +
+              (v ? markSvg(v, 'ttt-mark-big') : '') + '</button>';
+    }
+    html += '</div>';
+    if(over){
+      html += '<div class="ttt-wait">' + (this.winner === -1 ? 'Unentschieden – die Reihen sind voll.' : esc(S.names[this.winner]) + ' hat drei in einer Reihe.') + '</div>';
+      html += '<div class="row"><button class="btn" onclick="TTT.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div>';
+    }
+    else if(isCtrl(i)){
+      html += '<div class="ttt-wait">' + esc(S.names[i]) + ' setzt das Zeichen am Handy.</div>';
+    }
+    else {
+      html += '<div class="ttt-wait">Tippe ein freies Feld. ' + esc(S.names[0]) + ' spielt Kreuz, ' + esc(S.names[1]) + ' Kreis.</div>';
+    }
+    html += '</div>';
+    $('#game-body').innerHTML = html;
+  },
+  repaint: function(){ this.paint(); },
+  sync: function(){
+    for(var i = 0; i < 2; i++){
+      var c = Net.conns[i];
+      if(!c || !c.open) continue;
+      c.send({t: 'ttt', board: this.board, turn: this.turn, winner: this.winner, line: this.line, names: S.names});
+    }
+  },
+  syncSlot: function(){ this.sync(); },
+  onCtrl: function(slot, d){ if(d.k === 'put') this.put(slot, d.i); },
+  onCtrlGone: function(){ this.paint(); this.sync(); }
+};
+
+/* ============================================================
+   Spiel 6: Paar-Quiz
+   ============================================================ */
+var QUIZ_GK = [
+  ['Wie viele Beine hat eine Spinne?', ['Sechs', 'Acht', 'Zehn', 'Zwölf'], 1],
+  ['Welcher Fluss fließt am längsten durch Deutschland?', ['Rhein', 'Donau', 'Elbe', 'Main'], 0],
+  ['Wie viele Minuten hat ein Tag?', ['1140', '1240', '1440', '1640'], 2],
+  ['Welches Element trägt das Symbol „Fe“?', ['Blei', 'Eisen', 'Fluor', 'Zinn'], 1],
+  ['In welchem Jahr fiel die Berliner Mauer?', ['1987', '1989', '1991', '1993'], 1],
+  ['Wie viele Tasten hat ein klassisches Klavier?', ['72', '76', '88', '96'], 2],
+  ['Welcher Planet ist der Sonne am nächsten?', ['Venus', 'Erde', 'Merkur', 'Mars'], 2],
+  ['Wie viele Bundesländer hat Deutschland?', ['14', '15', '16', '17'], 2],
+  ['Welche Farbe entsteht, wenn man Blau und Gelb mischt?', ['Grün', 'Orange', 'Violett', 'Braun'], 0],
+  ['Wie viele Knochen hat ein erwachsener Mensch ungefähr?', ['106', '186', '206', '306'], 2],
+  ['Wer schrieb „Faust“?', ['Friedrich Schiller', 'Johann Wolfgang von Goethe', 'Gotthold Ephraim Lessing', 'Franz Kafka'], 1],
+  ['Welches Landtier ist das schnellste?', ['Löwe', 'Gepard', 'Strauß', 'Antilope'], 1],
+  ['Wie viele Spieler stehen beim Fußball pro Team auf dem Platz?', ['Neun', 'Zehn', 'Elf', 'Zwölf'], 2],
+  ['Welcher Ozean ist der größte?', ['Atlantik', 'Indischer Ozean', 'Pazifik', 'Nordpolarmeer'], 2],
+  ['Wie viele Seiten hat ein Würfel?', ['Vier', 'Sechs', 'Acht', 'Zwölf'], 1],
+  ['Welche Stadt ist die Hauptstadt von Kanada?', ['Toronto', 'Vancouver', 'Ottawa', 'Montreal'], 2]
+];
+var QUIZ_PQ = [
+  ['Wer von euch hat beim ersten Date mehr geredet?', ['{0}', '{1}', 'Beide gleich viel', 'Darüber streiten wir bis heute']],
+  ['Wer braucht morgens länger bis zum Losgehen?', ['{0}', '{1}', 'Beide gleich lang', 'Kommt auf den Tag an']],
+  ['Wer kocht besser?', ['{0}', '{1}', 'Beide gleich gut', 'Wir lieben lieber']],
+  ['Wer sucht üblicherweise den Film für den Abend aus?', ['{0}', '{1}', 'Immer zusammen', 'Wer gerade die Fernbedienung hat']],
+  ['Wer hat als Erstes „Ich liebe dich“ gesagt?', ['{0}', '{1}', 'Gleichzeitig', 'Das steht nicht mehr fest']],
+  ['Wer ist spontaner?', ['{0}', '{1}', 'Beide', 'Keiner – wir planen alles']],
+  ['Wer schläft abends zuerst ein?', ['{0}', '{1}', 'Beide gleichzeitig', 'Wer länger am Handy war']],
+  ['Wer erinnert sich besser an gemeinsame Termine?', ['{0}', '{1}', 'Beide', 'Der Kalender erinnert uns']],
+  ['Wer meldet sich nach einem Streit zuerst wieder?', ['{0}', '{1}', 'Immer der mit der Schuld', 'Wir streiten nicht']],
+  ['Wer isst heimlich vom Teller des anderen?', ['{0}', '{1}', 'Beide', 'Keiner – heimlich jedenfalls']],
+  ['Wer würde eine Woche ohne Handy eher durchhalten?', ['{0}', '{1}', 'Beide', 'Keiner von beiden']],
+  ['Wer hat sich zuerst verliebt?', ['{0}', '{1}', 'Gleichzeitig', 'Das verraten wir nicht']],
+  ['Wer geht lieber früher ins Bett?', ['{0}', '{1}', 'Beide', 'Keiner – Nachtschwärmer']],
+  ['Wer entscheidet, wohin die Reise geht?', ['{0}', '{1}', 'Immer zusammen', 'Das Reisebüro']]
+];
+var QUIZ_LETTER = ['A', 'B', 'C', 'D'];
+function quizOpt(q, k){
+  return String(q.o[k]).replace('{0}', S.names[0]).replace('{1}', S.names[1]);
+}
+var Quiz = {
+  title: 'Paar-Quiz',
+  MAX: 15,
+  qs: [], qi: 0, answers: [null, null], scores: [0, 0], phase: 'idle', tabShow: null, winner: null,
+  start: function(){
+    var gk = shuffle(QUIZ_GK.slice()).slice(0, 8).map(function(x){ return {q: x[0], o: x[1], c: x[2], p: false}; });
+    var pq = shuffle(QUIZ_PQ.slice()).slice(0, 7).map(function(x){ return {q: x[0], o: x[1], c: null, p: true}; });
+    this.qs = shuffle(gk.concat(pq));
+    this.qi = 0; this.scores = [0, 0]; this.winner = null;
+    this.begin();
+  },
+  restart: function(){ this.start(); },
+  stop: function(){ this.phase = 'idle'; },
+  begin: function(){
+    this.answers = [null, null]; this.phase = 'answer'; this.tabShow = null;
+    this.paint(); this.sync();
+  },
+  q: function(){ return this.qs[this.qi]; },
+  tabQueue: function(){
+    var a = [];
+    for(var i = 0; i < 2; i++) if(!isCtrl(i) && this.answers[i] === null) a.push(i);
+    return a;
+  },
+  tabReady: function(i){
+    if(this.phase !== 'answer' || this.tabShow !== null || this.tabQueue()[0] !== i) return;
+    this.tabShow = i;
+    this.paint(); this.sync();
+  },
+  tap: function(i, k){
+    if(this.phase !== 'answer' || this.answers[i] !== null) return;
+    k = k | 0;
+    if(k < 0 || k > 3) return;
+    this.answers[i] = k;
+    Snd.sfx('tap');
+    if(this.tabShow === i) this.tabShow = null;
+    if(this.answers[0] !== null && this.answers[1] !== null) this.reveal();
+    else { this.paint(); this.sync(); }
+  },
+  reveal: function(){
+    Snd.sfx('card');
+    var q = this.q(), a = this.answers;
+    for(var i = 0; i < 2; i++){
+      var ok = q.p ? a[0] === a[1] : a[i] === q.c;
+      if(ok) this.scores[i]++;
+    }
+    this.phase = 'reveal';
+    this.paint(); this.sync();
+  },
+  next: function(){
+    this.qi++;
+    if(this.qi >= this.MAX) this.end();
+    else this.begin();
+  },
+  end: function(){
+    this.phase = 'end';
+    var s = this.scores;
+    this.winner = s[0] === s[1] ? null : (s[0] > s[1] ? 0 : 1);
+    if(this.winner !== null) addWin(this.winner);
+    this.paint(); this.sync();
+  },
+  optsHtml: function(mode, who){
+    var q = this.q(), a = this.answers, html = '';
+    for(var k = 0; k < 4; k++){
+      if(mode === 'answer'){
+        html += '<button class="qz-opt ' + (who ? 'p2' : 'p1') + '" onclick="Quiz.tap(' + who + ',' + k + ')">' +
+                '<span class="qz-letter">' + QUIZ_LETTER[k] + '</span>' + esc(quizOpt(q, k)) + '</button>';
+      } else {
+        var isC = !q.p && k === q.c, marks = '', wrong = false;
+        for(var i = 0; i < 2; i++) if(a[i] === k){
+          marks += '<span class="qz-who-chip ' + (i ? 'p2c' : 'p1c') + '">' + esc(S.names[i]) + '</span>';
+          if(!isC) wrong = true;
+        }
+        html += '<div class="qz-opt' + (isC ? ' ok' : (wrong ? ' bad' : '')) + '">' +
+                '<span class="qz-letter">' + QUIZ_LETTER[k] + '</span>' + esc(quizOpt(q, k)) + marks + '</div>';
+      }
+    }
+    return '<div class="qz-opts">' + html + '</div>';
+  },
+  paint: function(){
+    var q = this.q();
+    if(!q) return;
+    var html = '<div class="qz"><div class="qz-head">';
+    for(var i = 0; i < 2; i++){
+      var done = this.answers[i] !== null;
+      var st = this.phase === 'answer' ? (done ? ' – geantwortet' : (isCtrl(i) ? ' – am Handy' : '')) : '';
+      html += '<div class="chip' + (done && this.phase === 'answer' ? ' done' : '') + '"><b class="' + (i ? 'p2c' : 'p1c') + '">' + esc(S.names[i]) + '</b> · ' + this.scores[i] + st + '</div>';
+    }
+    html += '</div>';
+    if(this.phase !== 'end'){
+      html += '<div class="qz-tag">Frage ' + (this.qi + 1) + ' von ' + this.MAX + ' · ' + (q.p ? 'Partner-Frage' : 'Allgemeinwissen') + '</div>' +
+              '<div class="qz-q">' + esc(q.q) + '</div>' +
+              '<div class="qz-rule mut">' + (q.p ? 'Ein Punkt für beide, wenn ihr dieselbe Antwort wählt.' : 'Ein Punkt pro richtige Antwort.') + '</div>';
+    }
+    if(this.phase === 'answer'){
+      if(this.tabShow !== null){
+        html += '<div class="qz-who"><span class="' + (this.tabShow ? 'p2c' : 'p1c') + '">' + esc(S.names[this.tabShow]) + '</span>, deine Antwort:</div>' + this.optsHtml('answer', this.tabShow);
+      } else {
+        var tq = this.tabQueue();
+        if(tq.length){
+          var p = tq[0];
+          html += '<div class="privacy"><div class="privacy-card">' +
+                  '<div class="privacy-title">' + esc(S.names[p]) + ', nimm das Tablet</div>' +
+                  '<div class="mut">Deine Antwort bleibt verdeckt – tippe erst, wenn der andere nicht hinschaut.</div>' +
+                  '<button class="btn" onclick="Quiz.tabReady(' + p + ')">Antworten</button></div></div>';
+        } else {
+          var w = this.answers[0] === null ? 0 : 1;
+          html += '<div class="qz-wait">Warte auf ' + esc(S.names[w]) + ' am Handy …</div>';
+        }
+      }
+    }
+    else if(this.phase === 'reveal'){
+      var a = this.answers, res;
+      if(q.p) res = a[0] === a[1] ? 'Gleiche Antwort – ein Punkt für beide.' : 'Zwei verschiedene Antworten – kein Punkt.';
+      else {
+        var r = [];
+        for(var j = 0; j < 2; j++) if(a[j] === q.c) r.push(S.names[j]);
+        res = r.length === 0 ? 'Niemand lag richtig.' : (r.length === 2 ? 'Beide richtig – je ein Punkt.' : esc(r[0]) + ' lag richtig.');
+      }
+      html += this.optsHtml('reveal') +
+              '<div class="qz-res">' + res + '</div>' +
+              '<div class="row"><button class="btn" onclick="Quiz.next()">Weiter</button></div>';
+    }
+    else {
+      var s = this.scores, wv = this.winner;
+      html += '<div class="qz-end"><div class="qz-tag">Auswertung</div>' +
+              '<div class="qz-score"><span class="p1c">' + esc(S.names[0]) + ' ' + s[0] + '</span><span class="mut">:</span><span class="p2c">' + esc(S.names[1]) + ' ' + s[1] + '</span></div>' +
+              '<div class="qz-res">' + (wv === null ? 'Unentschieden – ihr wisst gleich viel voneinander.' : esc(S.names[wv]) + ' gewinnt den Abend-Punkt.') + '</div>' +
+              '<div class="row"><button class="btn" onclick="Quiz.restart()">Nochmal</button><button class="btn ghost" onclick="goMenu()">Zum Menü</button></div></div>';
+    }
+    html += '</div>';
+    $('#game-body').innerHTML = html;
+  },
+  repaint: function(){ this.paint(); },
+  sync: function(){
+    var q = this.q();
+    if(!q) return;
+    for(var i = 0; i < 2; i++){
+      var c = Net.conns[i];
+      if(!c || !c.open) continue;
+      var o = [];
+      for(var k = 0; k < 4; k++) o.push(quizOpt(q, k));
+      c.send({
+        t: 'quiz', phase: this.phase, qi: this.qi, max: this.MAX, q: q.q, p: q.p, o: o, c: q.c,
+        picked: this.answers[i], scores: this.scores, names: S.names, winner: this.winner,
+        same: this.phase === 'reveal' && q.p && this.answers[0] === this.answers[1],
+        hit: this.phase === 'reveal' && !q.p && this.answers[i] === q.c
+      });
+    }
+  },
+  syncSlot: function(){ this.sync(); },
+  onCtrl: function(slot, d){ if(d.k === 'answer') this.tap(slot, d.a); },
+  onCtrlGone: function(){ this.paint(); this.sync(); }
+};
+
+var Games = {wde: WDE, mm: MM, kart: Kart, reak: Rea, ttt: TTT, quiz: Quiz};
 
 /* ============================================================
    Controller-Oberfläche (Handy)
@@ -1006,6 +1481,7 @@ var Ctrl = {
   cur: '', name: '', lastWdeQ: '',
   send: function(o){
     if(Net.conn && Net.conn.open) Net.conn.send(o);
+    if(o.t !== 'steer' && o.t !== 'join' && o.t !== 'again' && navigator.vibrate) navigator.vibrate(15);
   },
   onConnected: function(){
     this.name = localStorage.getItem('cgh_cname') || '';
@@ -1027,6 +1503,9 @@ var Ctrl = {
     else if(d.t === 'wde'){ this.wde(d); }
     else if(d.t === 'mm'){ this.mm(d); }
     else if(d.t === 'kart'){ this.kart(d); }
+    else if(d.t === 'reak'){ this.rea(d); }
+    else if(d.t === 'ttt'){ this.ttt(d); }
+    else if(d.t === 'quiz'){ this.quiz(d); }
   },
   page: function(title, sub){
     this.cur = 'page';
@@ -1166,8 +1645,303 @@ var Ctrl = {
     }
     $('#app').innerHTML = html;
   },
-  steer: function(v){ this.send({t: 'steer', v: v}); }
+  steer: function(v){ this.send({t: 'steer', v: v}); },
+
+  /* --- Reaktions-Duell --- */
+  rea: function(d){
+    this.cur = 'reak';
+    this.reaLast = d;
+    var n = d.names || S.names, you = Net.slot;
+    var head = '<div class="ctrl-brand">Couple Gaming Hub · Reaktions-Duell</div>';
+    var html = '<div class="ctrl ctrl-reak">' + head +
+      '<div class="ctrl-top">' +
+      '<div class="mm-count p1c">' + esc(n[0]) + ' · ' + d.scores[0] + '</div>' +
+      '<div class="mm-count">' + (d.round < d.max ? 'Runde ' + (d.round + 1) + ' / ' + d.max : 'Verlängerung') + '</div>' +
+      '<div class="mm-count p2c">' + esc(n[1]) + ' · ' + d.scores[1] + '</div></div>';
+    if(d.phase === 'wait' || d.phase === 'go'){
+      var label = this.reaTapped ? 'Gesendet' : (d.phase === 'go' ? 'Jetzt!' : 'Warten …');
+      var msg = this.reaTapped ? (d.phase === 'go' ? 'Getippt – Auswertung läuft.' : 'Fehlstart! Du warst zu früh.') : (d.phase === 'go' ? 'Jetzt tippen!' : 'Noch nicht – warte auf das Signal.');
+      html += '<button class="ctrl-big ctrl-rea' + (d.phase === 'go' ? ' go' : '') + (this.reaTapped ? ' sent' : '') + '" onclick="Ctrl.reaTap()">' + label + '</button>' +
+              '<div class="ctrl-hint">' + msg + '</div>';
+    }
+    else if(d.phase === 'result' && d.last){
+      this.reaTapped = false;
+      var L = d.last, res;
+      if(L.reason === 'early') res = 'Fehlstart von ' + esc(n[L.loser]) + '. Runde an ' + esc(n[L.winner]) + '.';
+      else if(L.reason === 'timeout') res = 'Niemand hat getippt.';
+      else res = 'Runde an ' + esc(n[L.winner]) + ' – ' + L.ms + ' ms.';
+      html += '<div class="ctrl-q small">' + res + '</div><div class="ctrl-hint">Nächste Runde …</div>';
+    }
+    else {
+      var w = d.winner, msg2 = w === null ? 'Unentschieden.' : (w === you ? 'Du gewinnst das Duell!' : esc(n[w]) + ' gewinnt das Duell.');
+      html += '<div class="ctrl-card"><div class="p-title">Ergebnis</div>' +
+              '<div class="ctrl-ok"><b>' + esc(n[0]) + '</b>: ' + d.scores[0] + '<br><b>' + esc(n[1]) + '</b>: ' + d.scores[1] + '</div>' +
+              '<div class="ctrl-ok"><b>' + msg2 + '</b></div><button class="ctrl-btn" onclick="Ctrl.again()">Nochmal</button></div>';
+    }
+    html += '</div>';
+    $('#app').innerHTML = html;
+  },
+  reaTap: function(){
+    if(this.reaTapped || !this.reaLast) return;
+    this.reaTapped = true;
+    this.send({k: 'tap'});
+    this.rea(this.reaLast);
+  },
+
+  /* --- Tic-Tac-Toe --- */
+  ttt: function(d){
+    this.cur = 'ttt';
+    var you = Net.slot, my = d.turn === you && d.winner === null;
+    var head = '<div class="ctrl-brand">Couple Gaming Hub · Tic-Tac-Toe</div>';
+    var html = '<div class="ctrl ctrl-ttt">' + head +
+      '<div class="ctrl-top">' +
+      '<div class="mm-count">' + esc(d.names[0]) + ' ' + markSvg(1) + '</div>' +
+      '<div class="mm-count">' + esc(d.names[1]) + ' ' + markSvg(2) + '</div></div>';
+    if(d.winner === null){
+      html += '<div class="ctrl-hint">' + (my ? '<b>Du bist dran.</b> Tippe ein freies Feld.' : esc(d.names[d.turn]) + ' ist dran …') + '</div>';
+    }
+    html += '<div class="ttt-board">';
+    for(var k = 0; k < 9; k++){
+      var v = d.board[k];
+      var cls = 'ttt-cell' + ((v || !my) ? ' dis' : '') + (d.line && d.line.indexOf(k) >= 0 ? ' win-cell' : '');
+      html += '<button class="' + cls + '" onclick="Ctrl.tttPut(' + k + ')" aria-label="Feld ' + (k + 1) + '">' +
+              (v ? markSvg(v, 'ttt-mark-big') : '') + '</button>';
+    }
+    html += '</div>';
+    if(d.winner !== null){
+      var msg = d.winner === -1 ? 'Unentschieden.' : (d.winner === you ? 'Du hast gewonnen!' : esc(d.names[d.winner]) + ' hat gewonnen.');
+      html += '<div class="ctrl-card"><div class="ctrl-ok"><b>' + msg + '</b></div><button class="ctrl-btn" onclick="Ctrl.again()">Nochmal</button></div>';
+    }
+    html += '</div>';
+    $('#app').innerHTML = html;
+  },
+  tttPut: function(i){ this.send({k: 'put', i: i}); },
+
+  /* --- Paar-Quiz --- */
+  quiz: function(d){
+    this.cur = 'quiz';
+    this.qzLast = d;
+    var head = '<div class="ctrl-brand">Couple Gaming Hub · Paar-Quiz</div>';
+    var html = '';
+    if(d.phase === 'end'){
+      var w = d.winner;
+      html = '<div class="ctrl ctrl-quiz">' + head +
+        '<div class="ctrl-card"><div class="p-title">Auswertung</div>' +
+        '<div class="ctrl-ok"><b>' + esc(d.names[0]) + '</b>: ' + d.scores[0] + '<br><b>' + esc(d.names[1]) + '</b>: ' + d.scores[1] + '</div>' +
+        '<div class="ctrl-ok"><b>' + (w === null ? 'Unentschieden.' : (w === Net.slot ? 'Du gewinnst den Abend-Punkt!' : esc(d.names[w]) + ' gewinnt den Abend-Punkt.')) + '</b></div>' +
+        '<button class="ctrl-btn" onclick="Ctrl.again()">Nochmal</button></div></div>';
+    } else {
+      html = '<div class="ctrl ctrl-quiz">' + head +
+        '<div class="qz-tag">' + (d.qi + 1) + ' / ' + d.max + ' · ' + (d.p ? 'Partner-Frage' : 'Allgemeinwissen') + '</div>' +
+        '<div class="ctrl-q small">' + esc(d.q) + '</div>' +
+        '<div class="ctrl-hint">' + (d.p ? 'Ein Punkt für beide bei gleicher Antwort.' : 'Ein Punkt pro richtige Antwort.') + '</div>';
+      var opts = '';
+      for(var k = 0; k < 4; k++){
+        var cls = 'ctrl-btn qz-cbtn', dis = '';
+        if(d.phase === 'answer'){ if(d.picked !== null) dis = ' disabled'; }
+        else {
+          dis = ' disabled';
+          if(!d.p && k === d.c) cls += ' ok';
+          else if(k === d.picked) cls += ' bad';
+        }
+        opts += '<button class="' + cls + '"' + dis + ' onclick="Ctrl.quizPick(' + k + ')">' +
+                '<span class="qz-letter">' + QUIZ_LETTER[k] + '</span><span>' + esc(d.o[k]) + '</span></button>';
+      }
+      html += '<div class="ctrl-qz-opts">' + opts + '</div>';
+      var msg;
+      if(d.phase === 'answer') msg = d.picked === null ? 'Wähle deine Antwort.' : 'Gespeichert – warte auf ' + esc(d.names[Net.slot ^ 1]) + ' …';
+      else if(d.p) msg = d.same ? 'Gleiche Antwort – je ein Punkt.' : 'Unterschiedliche Antworten – kein Punkt.';
+      else msg = d.hit ? 'Richtig – ein Punkt.' : 'Leider falsch.';
+      html += '<div class="ctrl-hint">' + msg + '</div>' +
+              '<div class="qz-score"><span class="p1c">' + esc(d.names[0]) + ' ' + d.scores[0] + '</span><span class="mut">:</span><span class="p2c">' + esc(d.names[1]) + ' ' + d.scores[1] + '</span></div></div>';
+    }
+    $('#app').innerHTML = html;
+  },
+  quizPick: function(k){
+    if(!this.qzLast || this.qzLast.phase !== 'answer' || this.qzLast.picked !== null) return;
+    this.send({k: 'answer', a: k});
+    var d = {};
+    for(var key in this.qzLast) d[key] = this.qzLast[key];
+    d.picked = k;
+    this.quiz(d);
+  }
 };
+
+/* ============================================================
+   Musik & Sound – prozedural über Web Audio, keine externen Dateien
+   ============================================================ */
+var Snd = {
+  ctx: null, master: null, musicBus: null, sfxBus: null, noise: null,
+  musicOn: localStorage.getItem('cgh_music') !== '0',
+  sfxOn: localStorage.getItem('cgh_sfx') !== '0',
+  track: null, step: 0, nextT: 0, timer: null,
+  /* 4 Takte à 16 Sechzehntel; chords = MIDI-Töne, roots = Bassgrundton */
+  TRACKS: {
+    menu: {bpm: 96, len: 64, chords: [[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]], roots: [45,41,36,43]},
+    game: {bpm: 112, len: 64, chords: [[48,52,55],[43,47,50],[45,48,52],[41,45,48]], roots: [36,31,33,29]},
+    kart: {bpm: 132, len: 64, chords: [[40,43,47],[40,43,47],[36,40,43],[38,42,45]], roots: [40,40,36,38]}
+  },
+  MELODY: [0,null,4,null,7,null,4,null,9,null,7,null,4,null,2,null],
+  RIFF: [12,null,12,null,15,12,null,10,12,null,null,7,null,10,12,null,12,null,12,null,15,12,null,17,15,null,12,null,10,null,7,null],
+  nf: function(m){ return 440 * Math.pow(2, (m - 69) / 12); },
+  unlock: function(){
+    if(this.ctx){ if(this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try{
+      var c = new AC(), self = this;
+      this.ctx = c;
+      this.master = c.createGain(); this.master.gain.value = 0.9; this.master.connect(c.destination);
+      this.musicBus = c.createGain(); this.musicBus.gain.value = this.musicOn ? 0.55 : 0; this.musicBus.connect(this.master);
+      this.sfxBus = c.createGain(); this.sfxBus.gain.value = this.sfxOn ? 0.8 : 0; this.sfxBus.connect(this.master);
+      var buf = c.createBuffer(1, c.sampleRate, c.sampleRate), d = buf.getChannelData(0);
+      for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      this.noise = buf;
+      if(this.track){ this.nextT = c.currentTime + 0.05; this.step = 0; this.schedule(); }
+      document.addEventListener('visibilitychange', function(){
+        if(!self.ctx) return;
+        if(document.hidden) self.ctx.suspend(); else self.ctx.resume();
+      });
+    }catch(e){}
+  },
+  play: function(name){
+    if(this.track === name) return;
+    this.track = name; this.step = 0;
+    if(this.ctx){ this.nextT = this.ctx.currentTime + 0.05; this.schedule(); }
+  },
+  schedule: function(){
+    if(this.timer) clearInterval(this.timer);
+    this.timer = setInterval(this.tick.bind(this), 30);
+  },
+  tick: function(){
+    if(!this.track || !this.ctx || !this.musicOn) return;
+    var tr = this.TRACKS[this.track];
+    if(!tr) return;
+    var spb = 60 / tr.bpm / 4, now = this.ctx.currentTime;
+    if(this.nextT < now - 0.2) this.nextT = now + 0.02;
+    while(this.nextT < now + 0.14){
+      this.playStep(tr, this.step, this.nextT, spb);
+      this.step = (this.step + 1) % tr.len;
+      this.nextT += spb;
+    }
+  },
+  playStep: function(tr, step, t, spb){
+    var bar = Math.floor(step / 16), s = step % 16;
+    var chord = tr.chords[bar], root = tr.roots[bar];
+    if(this.track === 'menu'){
+      if(s === 0){ this.pad(t, chord, spb * 16, 0.045); this.bass(t, root, spb * 6, 0.22); this.kick(t, 0.45); }
+      if(s === 8){ this.bass(t, root, spb * 5, 0.16); this.kick(t, 0.3); }
+      if(s % 4 === 2) this.hat(t, 0.06);
+      if(s % 2 === 0) this.pluck(t, chord[(step / 2) % chord.length] + 12, spb * 2, 0.06, 1400);
+    } else if(this.track === 'kart'){
+      if(s % 4 === 0) this.kick(t, 0.5);
+      if(s === 4 || s === 12) this.snare(t, 0.2);
+      if(s % 4 === 2) this.hat(t, 0.09);
+      var bp = [0,0,12,0,0,12,0,7];
+      if(s % 2 === 0) this.bass(t, root + bp[(step / 2) % 8], spb * 1.8, 0.2);
+      var r = this.RIFF[step % 32];
+      if(r !== null) this.pluck(t, root + r, spb * 1.6, 0.075, 2600);
+    } else {
+      if(s === 0 || s === 8) this.kick(t, 0.45);
+      if(s === 4 || s === 12) this.snare(t, 0.22);
+      if(s % 2 === 1) this.hat(t, 0.05);
+      if(s % 2 === 0) this.bass(t, root + ((step / 2) % 2 ? 12 : 0), spb * 1.8, 0.17);
+      var m = this.MELODY[s];
+      if(m !== null) this.pluck(t, root + 12 + m, spb * 1.8, 0.075, 2200);
+    }
+  },
+  kick: function(t, g){
+    var c = this.ctx, o = c.createOscillator(), gn = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    o.connect(gn); gn.connect(this.musicBus); o.start(t); o.stop(t + 0.25);
+  },
+  snare: function(t, g){
+    var c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), gn = c.createGain();
+    s.buffer = this.noise; f.type = 'bandpass'; f.frequency.value = 1800;
+    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    s.connect(f); f.connect(gn); gn.connect(this.musicBus); s.start(t); s.stop(t + 0.15);
+  },
+  hat: function(t, g){
+    var c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), gn = c.createGain();
+    s.buffer = this.noise; f.type = 'highpass'; f.frequency.value = 7000;
+    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+    s.connect(f); f.connect(gn); gn.connect(this.musicBus); s.start(t); s.stop(t + 0.06);
+  },
+  bass: function(t, m, dur, g){
+    var c = this.ctx, o = c.createOscillator(), f = c.createBiquadFilter(), gn = c.createGain();
+    o.type = 'triangle'; o.frequency.value = this.nf(m); f.type = 'lowpass'; f.frequency.value = 700;
+    gn.gain.setValueAtTime(0.001, t); gn.gain.exponentialRampToValueAtTime(g, t + 0.01); gn.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f); f.connect(gn); gn.connect(this.musicBus); o.start(t); o.stop(t + dur + 0.02);
+  },
+  pluck: function(t, m, dur, g, cut){
+    var c = this.ctx, o = c.createOscillator(), f = c.createBiquadFilter(), gn = c.createGain();
+    o.type = 'square'; o.frequency.value = this.nf(m); f.type = 'lowpass'; f.frequency.value = cut;
+    gn.gain.setValueAtTime(0.001, t); gn.gain.exponentialRampToValueAtTime(g, t + 0.008); gn.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f); f.connect(gn); gn.connect(this.musicBus); o.start(t); o.stop(t + dur + 0.02);
+  },
+  pad: function(t, chord, dur, g){
+    var c = this.ctx;
+    for(var i = 0; i < chord.length; i++){
+      for(var k = 0; k < 2; k++){
+        var o = c.createOscillator(), f = c.createBiquadFilter(), gn = c.createGain();
+        o.type = 'sawtooth'; o.frequency.value = this.nf(chord[i]); o.detune.value = k ? 6 : -6;
+        f.type = 'lowpass'; f.frequency.value = 900;
+        gn.gain.setValueAtTime(0.001, t); gn.gain.linearRampToValueAtTime(g, t + 0.4);
+        gn.gain.setValueAtTime(g, t + dur - 0.6); gn.gain.linearRampToValueAtTime(0.001, t + dur);
+        o.connect(f); f.connect(gn); gn.connect(this.musicBus); o.start(t); o.stop(t + dur + 0.02);
+      }
+    }
+  },
+  sfx: function(name){
+    if(!this.sfxOn || !this.ctx) return;
+    var c = this.ctx, self = this, t = c.currentTime + 0.01;
+    var tone = function(f, dur, g, type, when){
+      when = when || t;
+      var o = c.createOscillator(), gn = c.createGain();
+      o.type = type || 'square'; o.frequency.value = f;
+      gn.gain.setValueAtTime(g, when); gn.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      o.connect(gn); gn.connect(self.sfxBus); o.start(when); o.stop(when + dur + 0.02);
+    };
+    var noise = function(dur, g, freq, type){
+      var s = c.createBufferSource(), f = c.createBiquadFilter(), gn = c.createGain();
+      s.buffer = self.noise; f.type = type || 'lowpass'; f.frequency.value = freq;
+      gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      s.connect(f); f.connect(gn); gn.connect(self.sfxBus); s.start(t); s.stop(t + dur + 0.02);
+    };
+    if(name === 'tap') tone(660, 0.06, 0.1);
+    else if(name === 'card'){ noise(0.08, 0.22, 1400); tone(220, 0.05, 0.06, 'triangle'); }
+    else if(name === 'draw') noise(0.06, 0.16, 2200, 'highpass');
+    else if(name === 'signal'){ tone(880, 0.1, 0.18); tone(1320, 0.12, 0.16, 'square', t + 0.1); }
+    else if(name === 'beep') tone(440, 0.1, 0.18);
+    else if(name === 'go') tone(880, 0.3, 0.2);
+    else if(name === 'win'){ tone(523, 0.18, 0.14, 'triangle', t); tone(659, 0.18, 0.14, 'triangle', t + 0.1); tone(784, 0.18, 0.14, 'triangle', t + 0.2); tone(1047, 0.3, 0.14, 'triangle', t + 0.3); }
+    else if(name === 'fail'){ tone(330, 0.14, 0.14, 'sawtooth'); tone(220, 0.25, 0.14, 'sawtooth', t + 0.14); }
+    else if(name === 'hit'){ noise(0.22, 0.35, 380); tone(110, 0.2, 0.25, 'sine'); }
+  },
+  musicIcon: function(){ return this.musicOn ? ICON.music : ICON.musicOff; },
+  sfxIcon: function(){ return this.sfxOn ? ICON.sfx : ICON.sfxOff; },
+  toggleMusic: function(){
+    this.musicOn = !this.musicOn; localStorage.setItem('cgh_music', this.musicOn ? '1' : '0');
+    this.unlock();
+    if(this.musicBus) this.musicBus.gain.setTargetAtTime(this.musicOn ? 0.55 : 0, this.ctx.currentTime, 0.05);
+    this.updateButtons();
+  },
+  toggleSfx: function(){
+    this.sfxOn = !this.sfxOn; localStorage.setItem('cgh_sfx', this.sfxOn ? '1' : '0');
+    this.unlock();
+    if(this.sfxBus) this.sfxBus.gain.value = this.sfxOn ? 0.8 : 0;
+    this.updateButtons();
+    if(this.sfxOn) this.sfx('tap');
+  },
+  updateButtons: function(){
+    document.querySelectorAll('.soundbtns').forEach(function(b){ b.innerHTML = soundBtns(); });
+  }
+};
+function soundBtns(){
+  return '<button class="iconbtn' + (Snd.musicOn ? '' : ' off') + '" onclick="Snd.toggleMusic()" aria-label="Musik an/aus">' + Snd.musicIcon() + '</button>' +
+         '<button class="iconbtn' + (Snd.sfxOn ? '' : ' off') + '" onclick="Snd.toggleSfx()" aria-label="Effekte an/aus">' + Snd.sfxIcon() + '</button>';
+}
 
 /* ============================================================
    Navigation & Screens (Tablet)
@@ -1179,20 +1953,24 @@ function stopGame(){
 function goHome(){
   stopGame();
   S.screen = 'home';
+  Snd.play('menu');
   broadcast({t: 'lobby'});
   render();
 }
 function goMenu(){
   stopGame();
   S.screen = 'menu';
+  Snd.play('menu');
   broadcast({t: 'lobby'});
   render();
 }
 function startGame(id){
+  if(S.gameId && S.gameId !== id) stopGame();
   S.gameId = id;
   S.screen = 'game';
   render();
   broadcast({t: 'game', id: id});
+  Snd.play(id === 'kart' ? 'kart' : 'game');
   Games[id].start();
 }
 function refresh(){
@@ -1213,7 +1991,7 @@ function homeHtml(){
   var qrOk = location.protocol !== 'file:';
   var n = ctrlCount();
   return '<div class="screen home">' +
-    '<div class="home-top"><button class="iconbtn" onclick="toggleFS()" aria-label="Vollbild">' + ICON.fs + '</button></div>' +
+    '<div class="home-top">' + '<span class="soundbtns">' + soundBtns() + '</span>' + '<button class="iconbtn" onclick="toggleFS()" aria-label="Vollbild">' + ICON.fs + '</button></div>' +
     '<div class="home-left">' +
       '<div class="brand">Couple Gaming Hub</div>' +
       '<h1>Spieleabend</h1>' +
@@ -1258,12 +2036,16 @@ function menuHtml(){
       '<button class="iconbtn" onclick="goHome()" aria-label="Zurück">' + ICON.back + '</button>' +
       '<div class="bar-score">' + ICON.trophy + '<span>' + esc(S.names[0]) + ' ' + S.wins[0] + ' : ' + S.wins[1] + ' ' + esc(S.names[1]) + '</span></div>' +
       '<div class="bar-right">' + (Net.mode === 'host' ? n + ' / 2 Controller' : '') + '</div>' +
+      '<span class="soundbtns">' + soundBtns() + '</span>' +
     '</div>' +
     '<h2>Was zockt ihr?</h2>' +
     '<div class="ggrid">' +
       '<button class="gcard" onclick="startGame(\'wde\')">' + ICON.users + '<span class="g-title">Wer würde eher?</span><span class="g-desc">30 Fragen, ihr antwortet gleichzeitig. Wer kennt den anderen besser – und wer ist das „eher“-Tier?</span></button>' +
       '<button class="gcard" onclick="startGame(\'mm\')">' + ICON.cards + '<span class="g-title">Mau-Mau</span><span class="g-desc">Der Kartklassiker mit 7, 8 und Bube. Hände bleiben verdeckt – auf dem Handy oder per Weitergeben.</span></button>' +
       '<button class="gcard" onclick="startGame(\'kart\')">' + ICON.flag + '<span class="g-title">Mini-Kart</span><span class="g-desc">60 Sekunden Ausweich-Rennen auf zwei Spuren. Wer legt die größere Strecke zurück?</span></button>' +
+      '<button class="gcard" onclick="startGame(\'reak\')">' + ICON.bolt + '<span class="g-title">Reaktions-Duell</span><span class="g-desc">Fünf Runden, ein Signal nach dem Zufallsprinzip. Wer zuerst tippt, nimmt die Runde – wer zu früh tippt, verliert sie.</span></button>' +
+      '<button class="gcard" onclick="startGame(\'ttt\')">' + ICON.grid + '<span class="g-title">Tic-Tac-Toe</span><span class="g-desc">Drei in einer Reihe am Tablet – oder jeder setzt sein Zeichen vom eigenen Handy aus.</span></button>' +
+      '<button class="gcard" onclick="startGame(\'quiz\')">' + ICON.quiz + '<span class="g-title">Paar-Quiz</span><span class="g-desc">15 Fragen zu Allgemeinwissen und zu euch beiden. Beide antworten gleichzeitig – pro Treffer ein Punkt.</span></button>' +
     '</div>' +
     '<div class="menu-foot"><button class="btn ghost small" onclick="showRules()">Spielregeln</button></div>' +
     '</div>';
@@ -1275,6 +2057,7 @@ function gameHtml(){
       '<button class="iconbtn" onclick="goMenu()" aria-label="Zum Menü">' + ICON.back + '</button>' +
       '<div class="bar-title">' + esc(g.title) + '</div>' +
       '<div class="bar-right score">' + S.wins[0] + ' : ' + S.wins[1] + '</div>' +
+      '<span class="soundbtns">' + soundBtns() + '</span>' +
     '</div>' +
     '<div id="game-body" class="game-body"></div>' +
     '</div>';
@@ -1290,6 +2073,13 @@ function showRules(){
     '<p>Jeder bekommt 6 Karten. Eine Karte passt, wenn Farbe oder Wert übereinstimmen – der Bube passt immer. 7 = Gegner zieht 2 Karten (stapelt sich), 8 = Gegner setzt aus, Bube = Farbe wünschen. Wer die letzte Karte legt, gewinnt. „Mau“ wird bei der vorletzten Karte automatisch gemeldet.</p>' +
     '<h4>Mini-Kart</h4>' +
     '<p>60 Sekunden lang den Hindernissen ausweichen. Wer die größere Strecke schafft, gewinnt. Gelenkt wird mit Links/Rechts – am Tablet oder auf dem Handy.</p>' +
+    '<h4>Reaktions-Duell</h4>' +
+    '<p>Fünf Runden. Nach einer zufälligen Wartezeit erscheint das Signal – wer zuerst tippt (Handy oder eigene Tablet-Hälfte), gewinnt die Runde. Wer vor dem Signal tippt, verliert die Runde. Bei Gleichstand folgen Verlängerungsrunden.</p>' +
+    '<h4>Tic-Tac-Toe</h4>' +
+    '<p>Drei in einer Reihe gewinnt. Am Tablet abwechselnd tippen oder jeder setzt sein Zeichen vom eigenen Handy. Wer beginnt, wechselt pro Partie.</p>' +
+    '<h4>Paar-Quiz</h4>' +
+    '<p>15 Fragen mit vier Antworten. Beide antworten gleichzeitig auf dem eigenen Gerät – am Tablet nacheinander mit verdeckter Wahl. Allgemeinwissen: ein Punkt pro richtige Antwort. Partner-Fragen: ein Punkt für beide, wenn ihr dasselbe wählt. Wer am meisten Punkte hat, gewinnt den Abend-Punkt.</p>' +
+    '<h4>Musik &amp; Sound</h4><p>Die Musik entsteht live im Browser – keine Dateien, kein Internet nötig. Über das Noten- und das Lautsprecher-Symbol oben rechts schaltet ihr Musik und Effekte getrennt aus; die Einstellung bleibt gespeichert. Die Handys vibrieren bei Eingaben kurz.</p>' +
     '<div class="row left"><button class="btn small" onclick="closeModal()">Schließen</button><button class="btn small ghost" onclick="resetWins()">Abend-Score zurücksetzen</button></div>' +
     '</div></div>';
 }
@@ -1307,6 +2097,7 @@ window.addEventListener('resize', function(){
     document.body.classList.add('is-ctrl');
     Ctrl.showConnecting();
   } else {
+    document.addEventListener('pointerdown', function(){ Snd.unlock(); });
     render();
   }
 })();
